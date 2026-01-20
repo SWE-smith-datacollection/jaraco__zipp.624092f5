@@ -87,7 +87,6 @@ class Translator:
         ValueError: ** must appear alone in a path segment
         """
         seps_pattern = rf'[{re.escape(self.seps)}]+'
-        segments = re.split(seps_pattern, pattern)
         if any('**' in segment and segment != '**' for segment in segments):
             raise ValueError("** must appear alone in a path segment")
 
