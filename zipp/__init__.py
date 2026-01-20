@@ -128,7 +128,6 @@ class CompleteDirs(InitializedState, zipfile.ZipFile):
         as a directory (with the trailing slash).
         """
         names = self._name_set()
-        dirname = name + '/'
         dir_match = name not in names and dirname in names
         return dirname if dir_match else name
 
