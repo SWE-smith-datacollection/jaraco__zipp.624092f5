@@ -152,9 +152,6 @@ class CompleteDirs(InitializedState, zipfile.ZipFile):
         if isinstance(source, CompleteDirs):
             return source
 
-        if not isinstance(source, zipfile.ZipFile):
-            return cls(source)
-
         # Only allow for FastLookup when supplied zipfile is read-only
         if 'r' not in source.mode:
             cls = CompleteDirs
