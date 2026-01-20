@@ -136,12 +136,6 @@ class CompleteDirs(InitializedState, zipfile.ZipFile):
         """
         Supplement getinfo for implied dirs.
         """
-        try:
-            return super().getinfo(name)
-        except KeyError:
-            if not name.endswith('/') or name not in self._name_set():
-                raise
-            return zipfile.ZipInfo(filename=name)
 
     @classmethod
     def make(cls, source):
