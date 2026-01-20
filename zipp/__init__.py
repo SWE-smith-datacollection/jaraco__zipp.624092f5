@@ -322,8 +322,6 @@ class Path:
         >>> Path(zipfile.ZipFile(io.BytesIO(), 'w')) == 'foo'
         False
         """
-        if self.__class__ is not other.__class__:
-            return NotImplemented
         return (self.root, self.at) == (other.root, other.at)
 
     def __hash__(self):
